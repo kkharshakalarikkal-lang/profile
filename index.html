@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harsha K.K. | Computer Science Educator</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F2EB;--card:#FFFFFF;--ink:#1D2B28;--mute:#5C6B67;--line:#D9D6C9;--board:#1F3A34;--chalk:#F2EFE6;--gold:#E9C46A;--acc:#1F6F5C;color-scheme:light}
+:root[data-theme="dark"]{--bg:#121C1A;--card:#192825;--ink:#E8EDE9;--mute:#9BB0AA;--line:#2B3D39;--board:#0D1614;--acc:#6FCBB0;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Hanken Grotesk",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;margin:0;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--board);color:var(--chalk);padding:env(safe-area-inset-top,0px) 16px 0;display:flex;align-items:center;gap:6px;overflow-x:auto}
+nav a{color:var(--chalk);text-decoration:none;padding:14px 10px;font-size:.92rem;white-space:nowrap;opacity:.8;border-bottom:3px solid transparent}
+nav a:hover,nav a.on{opacity:1;border-color:var(--gold)}
+nav button{margin-left:auto;background:none;border:1px solid #ffffff55;color:var(--chalk);border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.hero{background:var(--board);color:var(--chalk);padding:56px 20px 64px}
+.in{max-width:1000px;margin:0 auto}
+.hero h1{font-size:clamp(2.6rem,9vw,5.4rem);letter-spacing:-.02em}
+.hero .role{font-family:Newsreader,Georgia,serif;font-size:clamp(1.2rem,3vw,1.7rem);color:var(--gold);margin:10px 0 0}
+.hero p{max-width:58ch;margin:18px 0 0;color:#E6E2D6}
+.badge{display:inline-block;border:1.5px solid var(--gold);color:var(--gold);border-radius:6px;padding:3px 10px;font-weight:600;font-size:.85rem;margin-top:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{background:var(--gold);color:#1D2B28;border:0;border-radius:8px;padding:11px 18px;font:600 .95rem inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn.alt{background:none;color:var(--chalk);border:1.5px solid #ffffff66}
+.stats{display:flex;flex-wrap:wrap;gap:32px;margin-top:38px;padding-top:24px;border-top:1px dashed #ffffff44}
+.stats b{display:block;font:700 2.4rem/1 Newsreader,Georgia,serif;color:var(--gold)}
+.stats span{font-size:.9rem;color:#D5D1C4}
+section{padding:56px 20px}
+section h2{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{font-size:1.2rem;margin-bottom:4px}
+.m{color:var(--mute);font-size:.92rem}
+.tl{position:relative;margin:0;padding:0 0 0 26px;list-style:none;border-left:2px solid var(--line)}
+.tl li{position:relative;margin:0 0 14px}
+.tl li::before{content:"";position:absolute;left:-34px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl li.open::before{background:var(--gold)}
+.tl button{all:unset;display:block;width:100%;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.tl button:focus-visible{outline:3px solid var(--gold)}
+.tl .d{display:none;margin-top:10px;padding-left:1.1em}
+.tl li.open .d{display:block}
+.tl .d li{margin:4px 0;list-style:disc}
+.tl .d li::before{display:none}
+.when{font-weight:600;color:var(--acc);font-size:.9rem}
+.bar{margin:0 0 16px}
+.bar .r{display:flex;justify-content:space-between;font-weight:500}
+.tr{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.tr i{display:block;height:100%;width:0;background:var(--acc);border-radius:6px;transition:width 1s ease}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font:500 .9rem inherit;font-family:inherit;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#0D1614}
+.proj{transition:opacity .25s,transform .25s}
+.proj.dim{opacity:.3;transform:scale(.98)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tags span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:.82rem}
+#msg{min-height:1.4em;margin:12px 0 0;color:var(--mute)}
+ul.plain{margin:0;padding-left:1.1em}ul.plain li{margin:6px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px}
+footer{background:var(--board);color:#C9D2CD;text-align:center;padding:26px 20px calc(26px + env(safe-area-inset-bottom,0px));font-size:.9rem}
+</style>
+</head>
+<body>
+<nav aria-label="Sections">
+<a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+<button id="theme" type="button" aria-label="Switch colour theme">Dark mode</button>
+</nav>
+
+<header class="hero" id="about">
+<div class="in">
+<h1>Harsha K.K.</h1>
+<p class="role">Computer Science Educator</p>
+<span class="badge">UGC-NET qualified, July 2019</span>
+<p>Dedicated Computer Science educator with over 10 years of teaching experience at university and higher secondary levels. Committed to academic excellence, student mentorship, and creating engaging learning environments. Eager to contribute to a progressive institution as a full-time faculty member.</p>
+<div class="btns">
+<a class="btn" href="mailto:kkharshakalarikkal@gmail.com">Email me</a>
+<a class="btn alt" href="tel:+919526146452">Call 9526146452</a>
+</div>
+<div class="stats">
+<div><b id="yrs">0</b><span>years teaching</span></div>
+<div><b data-n="4">0</b><span>teaching roles</span></div>
+<div><b data-n="3">0</b><span>academic projects</span></div>
+<div><b data-n="3">0</b><span>languages spoken</span></div>
+</div>
+</div>
+</header>
+
+<section id="experience"><div class="in">
+<h2>Teaching experience</h2>
+<p class="m" style="margin:-10px 0 18px">Select a role to see what I did there.</p>
+<ul class="tl" id="tl">
+<li class="open"><button type="button" aria-expanded="true"><span class="when">Dec 2015 – Present</span><h3>Assistant Professor (Contract)</h3><span class="m">CCSIT, Dr. John Mathai Centre, Calicut University, Thrissur</span>
+<ul class="d"><li>Taught Data Structures, DBMS, OOP and Programming Languages to UG and PG students.</li><li>Designed course materials, lesson plans and exam papers per the university curriculum.</li><li>Mentored final-year students on projects, research and seminar presentations.</li><li>Took part in departmental workshops, seminars and academic committees.</li></ul></button></li>
+<li><button type="button" aria-expanded="false"><span class="when">Mar – Nov 2015</span><h3>Assistant Professor (Contract)</h3><span class="m">CCSIT, Manjeri, Calicut University</span>
+<ul class="d"><li>Delivered UG Computer Science lectures and conducted lab sessions and programming tutorials.</li></ul></button></li>
+<li><button type="button" aria-expanded="false"><span class="when">Jul 2013 – Apr 2014</span><h3>Guest Faculty, Computer Science</h3><span class="m">Thanthra Vidya Peetham, Aluva</span>
+<ul class="d"><li>Delivered lectures on programming fundamentals and software development concepts.</li></ul></button></li>
+<li><button type="button" aria-expanded="false"><span class="when">Jul 2013 – Feb 2014</span><h3>Guest Higher Secondary School Teacher</h3><span class="m">Calvathy H.S.S, Fort Kochi</span>
+<ul class="d"><li>Taught Plus Two Computer Science for Board examinations and led computer lab practicals.</li></ul></button></li>
+</ul>
+</div></section>
+
+<section id="skills" style="background:color-mix(in srgb,var(--card) 60%,var(--bg))"><div class="in two">
+<div>
+<h2>Programming</h2>
+<div id="bars"></div>
+</div>
+<div>
+<h2>Teaching skills</h2>
+<div class="chips" style="gap:10px" id="ts"></div>
+<h2 style="font-size:1.4rem;margin:26px 0 12px">Languages</h2>
+<div class="bar"><div class="r"><span>Malayalam</span><span class="m">Native</span></div></div>
+<div class="bar"><div class="r"><span>English</span><span class="m">Proficient</span></div></div>
+<div class="bar"><div class="r"><span>Hindi</span><span class="m">Basic</span></div></div>
+</div></div></section>
+
+<section id="projects"><div class="in">
+<h2>Academic projects</h2>
+<p class="m" style="margin:-10px 0 14px">Pick a technology to see where I have used it.</p>
+<div class="chips" id="chips"></div>
+<div class="grid" id="pj"></div>
+<p id="msg" role="status"></p>
+</div></section>
+
+<section id="education" style="background:color-mix(in srgb,var(--card) 60%,var(--bg))"><div class="in">
+<h2>Education</h2>
+<div class="grid">
+<div class="card"><span class="when">2010 – 2012</span><h3>MSc Computer Science</h3><p class="m">BPC College, Piravom<br>Mahatma Gandhi University</p><b>79.18%</b></div>
+<div class="card"><span class="when">2007 – 2010</span><h3>Bachelor of Computer Applications</h3><p class="m">Amrita School of Arts &amp; Sciences, Kochi<br>Amrita Viswa Vidyapeetham</p><b>8.32 CGPA</b></div>
+<div class="card"><span class="when">2005 – 2007</span><h3>Plus Two, Computer Science</h3><p class="m">H.I.H.S.S Edavanakkad, Narakkal<br>Board of Higher Secondary Examination</p><b>78.16%</b></div>
+<div class="card"><span class="when">2005</span><h3>S.S.L.C</h3><p class="m">L.F.H.S.S Narakkal<br>Board of Public Examination, Kerala</p><b>76.41%</b></div>
+</div>
+<h2 style="margin:40px 0 14px">Achievements and activities</h2>
+<ul class="plain">
+<li>Qualified UGC-NET for Assistant Professor eligibility, July 2019.</li>
+<li>Attended the UGC-sponsored National Seminar on Cyber Criminology, BPC College, March 2011.</li>
+<li>Presented a seminar on student awareness of privacy implications when using Facebook.</li>
+<li>Completed 5-month Mainframe training at Wipro Technologies, Chennai.</li>
+</ul>
+</div></section>
+
+<section id="contact"><div class="in">
+<h2>Get in touch</h2>
+<div class="grid">
+<div class="card"><h3>Email</h3><p class="m" id="em">kkharshakalarikkal@gmail.com</p><button class="btn" id="cp" type="button">Copy email</button></div>
+<div class="card"><h3>Phone</h3><p class="m"><a href="tel:+919526146452">9526146452</a><br><a href="tel:+918075103167">8075103167</a></p></div>
+<div class="card"><h3>Location</h3><p class="m">Ernakulam, Kerala, India</p><p class="m">Interests: music, dancing, gardening</p></div>
+</div>
+</div></section>
+<footer>Harsha K.K. | Computer Science Educator</footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+/* theme */
+var r=document.documentElement,tb=$('#theme');
+function setT(t){try{if(t==='dark')r.setAttribute('data-theme','dark');else r.removeAttribute('data-theme')}catch(e){}tb.textContent=t==='dark'?'Light mode':'Dark mode'}
+setT(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+tb.onclick=function(){setT(r.getAttribute('data-theme')==='dark'?'light':'dark')};
+/* counters */
+var yrs=new Date().getFullYear()-2013;
+function count(el,to){var s=null;function f(t){if(!s)s=t;var p=Math.min((t-s)/900,1);el.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+count($('#yrs'),yrs);$$('[data-n]').forEach(function(e){count(e,+e.dataset.n)});
+/* timeline */
+$$('#tl button').forEach(function(b){b.onclick=function(){var li=b.parentNode,o=li.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
+/* skills */
+var sk=[['MS Office / Tools',90],['PHP / JavaScript',85],['C++ / Java',78],['Python',75]];
+$('#bars').innerHTML=sk.map(function(s){return '<div class="bar"><div class="r"><span>'+s[0]+'</span><span class="m">'+s[1]+'%</span></div><div class="tr"><i data-w="'+s[1]+'"></i></div></div>'}).join('');
+['Curriculum Design','Student Mentoring','Lab Supervision','Exam Management','Research Guidance','Academic Reporting'].forEach(function(t){var s=document.createElement('span');s.className='chip';s.style.cursor='default';s.textContent=t;$('#ts').appendChild(s)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$$('#bars i').forEach(function(i){i.style.width=i.dataset.w+'%'});io.disconnect()}})},{threshold:.3});
+io.observe($('#bars'));
+/* projects */
+var pr=[['Resort Management System',['C#.NET','MS Access'],'Software for managing resort operations.'],['Medical Image Archiving & Communication System',['C#.NET','MS SQL'],'Archiving and communication of medical images.'],['Cyber Crime Reporting System',['PHP','MySQL'],'A web system for reporting cyber crime.']];
+var techs=['C#.NET','MS Access','MS SQL','MySQL','PHP','Java'],cur=null;
+$('#pj').innerHTML=pr.map(function(p,i){return '<article class="card proj" data-i="'+i+'"><h3>'+p[0].replace('&','&amp;')+'</h3><p class="m">'+p[2]+'</p><div class="tags">'+p[1].map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></article>'}).join('');
+techs.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=function(){cur=cur===t?null:t;filter()};$('#chips').appendChild(b)});
+function filter(){var n=0;$$('.proj').forEach(function(c){var ok=!cur||pr[c.dataset.i][1].indexOf(cur)>-1;c.classList.toggle('dim',!ok);if(ok&&cur)n++});
+$$('#chips .chip').forEach(function(b){b.setAttribute('aria-pressed',b.textContent===cur)});
+$('#msg').textContent=!cur?'':n?cur+' is used in '+n+' of the listed projects.':cur+' is a listed skill, but none of the three projects use it.'}
+/* copy email */
+$('#cp').onclick=function(){var t=$('#em').textContent,b=this;function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy email'},1600)}
+try{navigator.clipboard.writeText(t).then(ok,function(){location.href='mailto:'+t})}catch(e){location.href='mailto:'+t}};
+/* active nav */
+var links=$$('nav a');
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+$$('header[id],section[id]').forEach(function(s){so.observe(s)});
+})();
+</script>
+</body>
+</html>
